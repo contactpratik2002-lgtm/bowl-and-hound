@@ -1,18 +1,29 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useCart } from './cart-provider';
 import { products } from '@/lib/catalog';
 import { money, quoteCart } from '@/lib/pricing';
 import { Prices, QuantityControl } from './product-ui';
+import { BagLoading } from './loading-state';
 
 export default function CartView({ cancelled }: { cancelled: boolean }) {
   const { cart, ready, quantity, member } = useCart();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const checkoutLock = useRef(false);
+
+  useEffect(() => {
+    function restoreCheckout(event: PageTransitionEvent) {
+      if (!event.persisted) return;
+      checkoutLock.current = false;
+      setPending(false);
+    }
+    window.addEventListener('pageshow', restoreCheckout);
+    return () => window.removeEventListener('pageshow', restoreCheckout);
+  }, []);
   const quote = cart.items.length ? quoteCart(cart, products) : null;
   const count = cart.items.reduce((sum, item) => sum + item.quantity, 0);
   const potentialSavings = quote?.lines.reduce(
@@ -32,12 +43,15 @@ export default function CartView({ cancelled }: { cancelled: boolean }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(cart),
+        signal: AbortSignal.timeout(20000),
       });
       const result = await response.json();
       if (!response.ok || !result.url) throw new Error(result.error || 'Checkout unavailable.');
       window.location.assign(result.url);
     } catch (error) {
-      setError(error instanceof Error ? error.message : 'Checkout unavailable.');
+      setError(error instanceof Error && error.name === 'TimeoutError'
+        ? 'Checkout took too long. Please try again.'
+        : error instanceof Error ? error.message : 'Checkout unavailable.');
       checkoutLock.current = false;
       setPending(false);
     }
@@ -48,7 +62,7 @@ export default function CartView({ cancelled }: { cancelled: boolean }) {
       <Link href="/shop" className="back-link">← Continue shopping</Link>
       <h1 className="detail-title mb-5 mt-4">Your bag</h1>
       {cancelled && <p role="status" className="member-note mb-5">Checkout cancelled. Your bag has been kept.</p>}
-      {!ready && <p role="status" className="muted">Loading your bag…</p>}
+      {!ready && <BagLoading />}
       {ready && !quote && (
         <div className="empty">
           <h2 className="mb-4">Your bag is empty</h2>
@@ -118,7 +132,11 @@ export default function CartView({ cancelled }: { cancelled: boolean }) {
               <div className="summary-row"><span>Regular subtotal</span><span>{money(quote.subtotal)}</span></div>
               {cart.isMember && <div className="summary-row member-price"><span>Member savings</span><span>− {money(quote.savings)}</span></div>}
               <div className="summary-total" aria-live="polite"><strong>{cart.isMember ? 'Member total' : 'Total'}</strong><strong>{money(quote.total)}</strong></div>
-              <button type="button" className="primary w-full" disabled={pending} onClick={checkout}>{pending ? 'Opening checkout…' : 'Checkout with Stripe'}</button>
+              <button type="button" className="primary w-full gap-2" disabled={pending} onClick={checkout}>
+                {pending && <span className="loading-spinner" aria-hidden="true" />}
+                {pending ? 'Opening checkout…' : 'Checkout with Stripe'}
+              </button>
+              <span className="sr-only" role="status">{pending ? 'Opening Stripe checkout.' : ''}</span>
               {error && <p role="alert" className="error mt-3">{error}</p>}
               <p className="muted mt-3 text-center text-xs">Stripe test mode</p>
             </div>
