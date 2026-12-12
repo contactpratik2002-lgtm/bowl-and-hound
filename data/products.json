@@ -1,0 +1,162 @@
+[
+  {
+    "sku": "FORM-DOG-01",
+    "slug": "chicken-rice",
+    "name": "Chicken & Rice",
+    "category": "Dry Food",
+    "description": "Chicken and rice come together in a crunchy kibble. The resealable bag makes it easy to scoop a serving and close the pack between meals.",
+    "image": "/products/dog-food/bowl-and-hound-chicken-rice.jpg",
+    "regularPrice": 7900,
+    "memberPrice": 6900,
+    "stock": 18,
+    "details": {
+      "recipe": "Chicken & rice",
+      "format": "Crunchy kibble",
+      "packSize": "2 kg resealable bag"
+    }
+  },
+  {
+    "sku": "FORM-DOG-02",
+    "slug": "salmon-sweet-potato",
+    "name": "Salmon & Sweet Potato",
+    "category": "Dry Food",
+    "description": "Salmon and sweet potato in a crunchy dry recipe. Serve it dry or mix it with a spoonful of wet food for a bowl with more texture.",
+    "image": "/products/dog-food/bowl-and-hound-salmon-sweet-potato.jpg",
+    "regularPrice": 9900,
+    "memberPrice": 8500,
+    "stock": 12,
+    "details": {
+      "recipe": "Salmon & sweet potato",
+      "format": "Crunchy kibble",
+      "packSize": "2 kg resealable bag"
+    }
+  },
+  {
+    "sku": "FORM-DOG-03",
+    "slug": "lamb-oats",
+    "name": "Lamb & Oats",
+    "category": "Dry Food",
+    "description": "Lamb and oats in a crunchy kibble for dogs who enjoy a change from chicken. The bag reseals between servings.",
+    "image": "/products/dog-food/bowl-and-hound-lamb-oats.jpg",
+    "regularPrice": 8900,
+    "memberPrice": 7500,
+    "stock": 9,
+    "details": {
+      "recipe": "Lamb & oats",
+      "format": "Crunchy kibble",
+      "packSize": "2 kg resealable bag"
+    }
+  },
+  {
+    "sku": "FORM-DOG-04",
+    "slug": "turkey-pumpkin",
+    "name": "Turkey & Pumpkin",
+    "category": "Dry Food",
+    "description": "Turkey and pumpkin in a scoopable dry kibble. Serve it on its own or add a little wet food for a softer mix.",
+    "image": "/products/dog-food/bowl-and-hound-turkey-pumpkin.jpg",
+    "regularPrice": 8500,
+    "memberPrice": 7200,
+    "stock": 7,
+    "details": {
+      "recipe": "Turkey & pumpkin",
+      "format": "Crunchy kibble",
+      "packSize": "2 kg resealable bag"
+    }
+  },
+  {
+    "sku": "FORM-DOG-05",
+    "slug": "beef-carrot-stew",
+    "name": "Beef & Carrot Stew",
+    "category": "Wet Food",
+    "description": "Beef and carrot pieces in gravy make a spoonable stew. Serve it in a bowl or spoon a little over dry kibble.",
+    "image": "/products/dog-food/bowl-and-hound-beef-carrot-stew.jpg",
+    "regularPrice": 1600,
+    "memberPrice": 1300,
+    "stock": 24,
+    "details": {
+      "recipe": "Beef & carrot",
+      "format": "Stew in gravy",
+      "packSize": "400 g can"
+    }
+  },
+  {
+    "sku": "FORM-DOG-06",
+    "slug": "chicken-pumpkin-pate",
+    "name": "Chicken & Pumpkin Pâté",
+    "category": "Wet Food",
+    "description": "Chicken and pumpkin in a smooth, easy-to-portion pâté. Break it up with a fork or stir a spoonful through dry food.",
+    "image": "/products/dog-food/bowl-and-hound-chicken-pumpkin-pate.jpg",
+    "regularPrice": 1500,
+    "memberPrice": 1200,
+    "stock": 20,
+    "details": {
+      "recipe": "Chicken & pumpkin",
+      "format": "Smooth pâté",
+      "packSize": "400 g can"
+    }
+  },
+  {
+    "sku": "FORM-DOG-07",
+    "slug": "turkey-pea-stew",
+    "name": "Turkey & Pea Stew",
+    "category": "Wet Food",
+    "description": "Turkey and peas in a spoonable gravy. The stew adds a softer texture when mixed through a bowl of dry kibble.",
+    "image": "/products/dog-food/bowl-and-hound-turkey-pea-stew.jpg",
+    "regularPrice": 1700,
+    "memberPrice": 1400,
+    "stock": 0,
+    "details": {
+      "recipe": "Turkey & peas",
+      "format": "Stew in gravy",
+      "packSize": "400 g can"
+    }
+  },
+  {
+    "sku": "FORM-DOG-08",
+    "slug": "freeze-dried-beef",
+    "name": "Freeze-Dried Beef Bites",
+    "category": "Toppers",
+    "description": "Freeze-dried beef bites made to crumble over your dog’s usual food. Break them into smaller pieces for an even sprinkle.",
+    "image": "/products/dog-food/bowl-and-hound-freeze-dried-beef.jpg",
+    "regularPrice": 3900,
+    "memberPrice": 3300,
+    "stock": 16,
+    "details": {
+      "recipe": "Beef",
+      "format": "Freeze-dried bites",
+      "packSize": "80 g resealable pouch"
+    }
+  },
+  {
+    "sku": "FORM-DOG-09",
+    "slug": "freeze-dried-chicken",
+    "name": "Freeze-Dried Chicken Bites",
+    "category": "Toppers",
+    "description": "Light, crunchy chicken bites that crumble easily over wet or dry food. Reseal the pouch between uses.",
+    "image": "/products/dog-food/bowl-and-hound-freeze-dried-chicken.jpg",
+    "regularPrice": 3500,
+    "memberPrice": 2900,
+    "stock": 14,
+    "details": {
+      "recipe": "Chicken",
+      "format": "Freeze-dried bites",
+      "packSize": "80 g resealable pouch"
+    }
+  },
+  {
+    "sku": "FORM-DOG-10",
+    "slug": "freeze-dried-salmon",
+    "name": "Freeze-Dried Salmon Bites",
+    "category": "Toppers",
+    "description": "Freeze-dried salmon bites for adding crunch to the bowl. Crumble them over your dog’s usual food just before serving.",
+    "image": "/products/dog-food/bowl-and-hound-freeze-dried-salmon.jpg",
+    "regularPrice": 4500,
+    "memberPrice": 3900,
+    "stock": 10,
+    "details": {
+      "recipe": "Salmon",
+      "format": "Freeze-dried bites",
+      "packSize": "80 g resealable pouch"
+    }
+  }
+]
